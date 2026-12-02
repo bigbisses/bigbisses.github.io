@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小远和少萝做游戏_双人联机实况与创意玩法_游戏视频品牌官网</title>
+<meta name="description" content="小远和少萝做游戏官方网站，专注双人联机实况、创意玩法与独立游戏体验的视频内容平台，持续为游戏社区输出原创高清精品内容。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111a2b'/%3E%3Cpath d='M18 22h28v6H18zm0 12h28v6H18z' fill='%2357e0c4'/%3E%3Ccircle cx='48' cy='46' r='9' fill='%23ff7a59'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0d1220;
+    --bg-soft:#131b2e;
+    --panel:#172136;
+    --panel-2:#1d2a44;
+    --ink:#eef3ff;
+    --ink-dim:#a9b6cf;
+    --line:rgba(255,255,255,.10);
+    --accent:#57e0c4;
+    --accent-2:#ff7a59;
+    --accent-3:#8f8bff;
+    --radius:16px;
+    --shadow:0 18px 40px rgba(0,0,0,.38);
+    --sticky-h:112px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--sticky-h)}
+  body{
+    margin:0;background:
+      radial-gradient(900px 520px at 82% -8%, rgba(87,224,196,.16), transparent 60%),
+      radial-gradient(720px 460px at 4% 4%, rgba(143,139,255,.18), transparent 62%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img,svg{max-width:100%;display:block}
+  h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:800;letter-spacing:.2px}
+  p{margin:0}
+  ul,ol{margin:0;padding:0;list-style:none}
+  button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  .wrap{width:min(1180px,calc(100% - 36px));margin-inline:auto}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- sticky S1 ---------- */
+  .sticky-shell{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rgba(13,18,32,.88);border-bottom:1px solid var(--line)}
+  .notice{
+    display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+    padding:8px 0;font-size:13px;color:#cfe8e1;border-bottom:1px dashed rgba(87,224,196,.28)
+  }
+  .notice .badge{
+    background:linear-gradient(120deg,var(--accent),#3fd0b3);color:#05231d;
+    font-weight:800;font-size:11px;letter-spacing:1px;padding:2px 9px;border-radius:999px;white-space:nowrap
+  }
+  .notice .tick{display:flex;align-items:center;gap:8px;min-width:0}
+  .notice .tick span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(70vw,760px)}
+  .notice .date{color:var(--ink-dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .notice .more{margin-left:auto;color:var(--accent);font-weight:700;font-size:12.5px;white-space:nowrap}
+
+  header.site{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand .mark{width:42px;height:42px;flex:0 0 42px}
+  .brand b{display:block;font-size:16.5px;letter-spacing:.5px}
+  .brand small{display:block;font-size:11.5px;color:var(--ink-dim);letter-spacing:2.2px}
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+  nav.main a{display:inline-block;padding:7px 12px;border-radius:9px;font-size:14px;color:#cfdaf0;transition:.2s}
+  nav.main a:hover{background:rgba(87,224,196,.14);color:var(--accent)}
+  .tools{display:flex;align-items:center;gap:8px}
+  .search{position:relative}
+  .search input{
+    width:184px;padding:9px 12px 9px 34px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.05);color:var(--ink);font-size:13.5px;outline:none;transition:.25s
+  }
+  .search input:focus{border-color:var(--accent);width:224px;background:rgba(87,224,196,.08)}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;opacity:.7}
+  .search-tip{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--panel-2);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;font-size:13px;color:var(--ink-dim);display:none;z-index:70}
+  .search-tip.show{display:block}
+  .search-tip b{color:var(--accent)}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:700;
+    background:linear-gradient(120deg,var(--accent),#3fc7ac);color:#04231e;transition:.22s;white-space:nowrap
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(87,224,196,.28)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent);box-shadow:none}
+  .btn.small{padding:7px 12px;font-size:12.5px;border-radius:8px}
+  .menu-toggle{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);align-items:center;justify-content:center}
+  .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{display:block;width:17px;height:2px;background:var(--ink);position:relative;content:""}
+  .menu-toggle span::before{position:absolute;top:-5px}
+  .menu-toggle span::after{position:absolute;top:5px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 20px}
+  .hero-grid{display:grid;grid-template-columns:5fr 5fr;gap:44px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:2px;color:var(--accent);border:1px solid rgba(87,224,196,.4);border-radius:999px;padding:5px 13px;margin-bottom:18px}
+  .kicker i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+  h1{font-size:clamp(30px,4.5vw,52px);letter-spacing:-.5px;line-height:1.14}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-lead{margin-top:18px;font-size:15.5px;color:#c3cfe6;max-width:56ch}
+  .hero-intro{margin-top:14px;font-size:14px;color:var(--ink-dim);max-width:60ch}
+  .hero-intro b{color:#dfe8fa}
+  .hero-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+  .stat b{font-size:23px;display:block;color:#fff;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--ink-dim);letter-spacing:.4px}
+  .hero-visual{position:relative}
+  .hero-visual .frame{border-radius:22px;overflow:hidden;border:1px solid rgba(87,224,196,.22);box-shadow:var(--shadow);background:#0a0f1b}
+  .hero-visual .frame svg{width:100%;height:auto}
+  .float-card{
+    position:absolute;left:-16px;bottom:-18px;background:rgba(23,33,54,.94);border:1px solid var(--line);
+    border-radius:14px;padding:12px 15px;font-size:12.5px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center
+  }
+  .float-card .dot{width:9px;height:9px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 5px rgba(255,122,89,.16)}
+  .float-card b{display:block;font-size:13px}
+  .float-card small{color:var(--ink-dim)}
+
+  section{padding:52px 0}
+  .sec-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+  .sec-head h2{font-size:clamp(21px,2.5vw,29px)}
+  .sec-head .sub{color:var(--ink-dim);font-size:13.5px;max-width:60ch}
+  .sec-head .sec-tag{font-size:11.5px;letter-spacing:2px;color:var(--accent-3);font-weight:700}
+  .sec-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);min-width:24px}
+  .sec-head .sort{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink-dim);transition:.2s}
+  .chip:hover,.chip.on{border-color:var(--accent);color:var(--accent);background:rgba(87,224,196,.1)}
+
+  .panel{background:linear-gradient(180deg,rgba(29,42,68,.78),rgba(19,27,46,.92));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .pad{padding:22px}
+
+  /* ---------- S3 focus + list ---------- */
+  .focus-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px}
+  .focus-main{border-radius:var(--radius);overflow:hidden;position:relative;background:#0a0f1b;border:1px solid var(--line)}
+  .focus-main .cover{aspect-ratio:16/9;overflow:hidden}
+  .focus-main .cover svg{width:100%;height:100%}
+  .focus-main .body{padding:18px 20px 20px}
+  .tagline{display:inline-flex;gap:6px;font-size:11.5px;color:#05231d;background:var(--accent);padding:3px 9px;border-radius:6px;font-weight:800;letter-spacing:.5px}
+  .focus-main h3{font-size:20px;margin-top:10px}
+  .meta{display:flex;gap:14px;font-size:12.5px;color:var(--ink-dim);margin-top:10px;flex-wrap:wrap;align-items:center}
+  .meta .who{display:inline-flex;align-items:center;gap:6px}
+  .meta .who i{width:20px;height:20px;border-radius:50%;display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#04231e;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-style:normal}
+  .focus-main p.desc{margin-top:12px;color:#bfcbe2;font-size:13.8px}
+  .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .icon-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 11px;border-radius:8px;border:1px solid var(--line);color:var(--ink-dim);transition:.2s}
+  .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .icon-btn.liked{color:var(--accent-2);border-color:rgba(255,122,89,.5);background:rgba(255,122,89,.1)}
+  .icon-btn.saved{color:var(--accent-3);border-color:rgba(143,139,255,.5);background:rgba(143,139,255,.1)}
+  .icon-btn svg{width:13px;height:13px}
+
+  .vlist{display:flex;flex-direction:column;gap:12px;margin-top:0}
+  .vitem{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid transparent;transition:.2s}
+  .vitem:hover{border-color:rgba(87,224,196,.34);background:rgba(87,224,196,.06);transform:translateX(2px)}
+  .vitem .thumb{width:76px;height:52px;border-radius:8px;overflow:hidden;background:#0a0f1b}
+  .vitem .thumb svg{width:100%;height:100%}
+  .vitem h4{font-size:14px;line-height:1.45}
+  .vitem p{font-size:12.3px;color:var(--ink-dim);margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .vitem .row{display:flex;gap:10px;margin-top:7px;font-size:11.5px;color:#8f9dbb;flex-wrap:wrap;align-items:center}
+  .vitem .row .tagtx{color:var(--accent);background:rgba(87,224,196,.1);padding:1px 7px;border-radius:5px}
+
+  /* ---------- S4 topics ---------- */
+  .topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .topic{padding:20px;display:flex;flex-direction:column;gap:10px}
+  .topic .state{font-size:11.5px;letter-spacing:.5px;color:var(--accent-2);font-weight:700}
+  .topic h3{font-size:16.5px}
+  .topic p.lead{font-size:13px;color:var(--ink-dim)}
+  .topic ul{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:7px}
+  .topic li{font-size:12.8px;color:#c6d2e7;display:flex;gap:8px;align-items:baseline}
+  .topic li::before{content:"›";color:var(--accent);font-weight:800}
+
+  /* ---------- S5 authors ---------- */
+  .authors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .author{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:20px}
+  .avatar{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#04231e}
+  .author h3{font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .author h3 .role{font-size:11px;font-weight:600;color:var(--accent);border:1px solid rgba(87,224,196,.4);padding:1px 7px;border-radius:5px}
+  .author .fields{font-size:12.3px;color:var(--ink-dim);margin-top:4px}
+  .author p.bio{font-size:13px;color:#c6d2e7;margin-top:9px}
+  .author .nums{display:flex;gap:16px;margin-top:11px;font-size:12px;color:var(--ink-dim);flex-wrap:wrap}
+  .author .nums b{color:#fff;font-variant-numeric:tabular-nums}
+  .author .nums button{color:var(--accent);font-size:12px;text-decoration:underline dotted}
+
+  /* ---------- keyword analysis ---------- */
+  .analysis{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:start}
+  .analysis h2{font-size:clamp(21px,2.5vw,28px);margin-bottom:16px}
+  .analysis h3{font-size:16px;margin-top:24px;color:#fff;display:flex;gap:9px;align-items:center}
+  .analysis h3::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(var(--accent),var(--accent-3))}
+  .analysis p{font-size:14px;color:#c2cee4;margin-top:10px}
+  .analysis strong{color:var(--accent)}
+  .aside-card{padding:20px;position:sticky;top:calc(var(--sticky-h) + 14px)}
+  .aside-card h3{font-size:14.5px;letter-spacing:.5px}
+  .aside-card .kv{display:flex;justify-content:space-between;gap:10px;font-size:12.8px;padding:9px 0;border-bottom:1px dashed var(--line);color:var(--ink-dim)}
+  .aside-card .kv b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+  .aside-card .note{font-size:12px;color:#8f9dbb;margin-top:12px;line-height:1.7}
+
+  /* ---------- ranking ---------- */
+  .rank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .rank{padding:20px}
+  .rank h3{font-size:15px;display:flex;align-items:center;gap:8px}
+  .rank h3 .num{font-size:11px;color:#05231d;background:var(--accent);border-radius:5px;padding:1px 7px;font-weight:800}
+  .rank ol{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+  .rank li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:9px;align-items:center;font-size:13px}
+  .rank li .idx{font-size:12px;color:var(--accent-3);font-variant-numeric:tabular-nums;font-weight:700}
+  .rank li .val{font-size:11.5px;color:var(--ink-dim);white-space:nowrap}
+  .rank li .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rank li:hover .t{color:var(--accent)}
+
+  /* ---------- comments ---------- */
+  .cmt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .cmt{padding:18px;display:flex;flex-direction:column;gap:9px}
+  .cmt .top{display:flex;align-items:center;gap:10px}
+  .cmt .av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#04231e;flex:0 0 34px}
+  .cmt .who b{font-size:13px;display:block}
+  .cmt .who small{font-size:11.5px;color:#8f9dbb}
+  .cmt .stars{margin-left:auto;color:var(--accent-2);font-size:12.5px;letter-spacing:1px}
+  .cmt p{font-size:13.2px;color:#c6d2e7}
+  .cmt .foot{display:flex;gap:14px;font-size:11.5px;color:#8f9dbb;flex-wrap:wrap}
+  .cmt .foot button:hover{color:var(--accent)}
+
+  /* ---------- activity + partners ---------- */
+  .two-col{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .news{padding:22px}
+  .news ol{display:flex;flex-direction:column}
+  .news li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
+  .news li:last-child{border-bottom:none;padding-bottom:0}
+  .news li time{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .news li h3{font-size:14px}
+  .news li p{font-size:12.6px;color:var(--ink-dim);margin-top:4px}
+  .partners{padding:22px}
+  .partner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+  .partner{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;display:flex;align-items:center;gap:9px;transition:.2s}
+  .partner:hover{border-color:rgba(143,139,255,.55);background:rgba(143,139,255,.08)}
+  .partner i{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;color:#04231e;flex:0 0 26px}
+  .partner small{display:block;font-size:11px;color:#8f9dbb}
+
+  /* ---------- faq ---------- */
+  .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  details{padding:0;border-radius:12px;overflow:hidden}
+  summary{list-style:none;cursor:pointer;padding:15px 18px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-left:auto;color:var(--accent);font-size:18px;font-weight:400;transition:.2s}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 18px 16px;font-size:13.2px;color:#c2cee4}
+
+  /* ---------- footer ---------- */
+  footer.site{margin-top:26px;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(19,27,46,.5),rgba(9,13,22,.95));padding:44px 0 26px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:26px}
+  .foot-grid h3{font-size:13.5px;letter-spacing:1px;color:#fff;margin-bottom:12px}
+  .foot-grid li{font-size:12.8px;color:var(--ink-dim);padding:4px 0}
+  .foot-grid a:hover{color:var(--accent)}
+  .foot-brand p{font-size:12.8px;color:var(--ink-dim);margin-top:10px;max-width:36ch}
+  .copy{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#7f8daa;align-items:center}
+  .copy .sep{width:1px;height:12px;background:var(--line)}
+
+  /* ---------- floating / modal / toast ---------- */
+  .float-actions{position:fixed;right:18px;bottom:24px;display:flex;flex-direction:column;gap:10px;z-index:80}
+  .fab{width:44px;height:44px;border-radius:14px;background:rgba(29,42,68,.95);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);transition:.2s;color:var(--ink)}
+  .fab:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .fab svg{width:18px;height:18px}
+  #toTop{opacity:0;pointer-events:none;transition:.3s}
+  #toTop.show{opacity:1;pointer-events:auto}
+
+  .modal-mask{position:fixed;inset:0;background:rgba(4,8,16,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:120;padding:20px}
+  .modal-mask.show{display:flex}
+  .modal{width:min(520px,100%);padding:26px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);max-height:86vh;overflow:auto}
+  .modal h3{font-size:18px}
+  .modal p{font-size:13.4px;color:var(--ink-dim);margin-top:8px}
+  .modal .field{margin-top:14px}
+  .modal label{font-size:12.5px;color:#cfdaf0;display:block;margin-bottom:6px}
+  .modal input,.modal textarea,.modal select{
+    width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);
+    background:rgba(255,255,255,.05);color:var(--ink);font-size:13.5px;outline:none
+  }
+  .modal input:focus,.modal textarea:focus,.modal select:focus{border-color:var(--accent)}
+  .modal .actions{justify-content:flex-end;margin-top:18px}
+  .share-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .share-row button{padding:12px 8px;border-radius:10px;border:1px solid var(--line);font-size:13px;transition:.2s}
+  .share-row button:hover{border-color:var(--accent);color:var(--accent)}
+  .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,18px);background:var(--accent);color:#04231e;font-weight:700;font-size:13px;padding:10px 20px;border-radius:999px;box-shadow:0 14px 30px rgba(87,224,196,.3);opacity:0;pointer-events:none;transition:.28s;z-index:200;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:1000px){
+    .hero-grid,.analysis,.two-col,.focus-grid{grid-template-columns:minmax(0,1fr)}
+    .aside-card{position:static}
+    .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .topic-grid,.rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    :root{--sticky-h:104px}
+    nav.main{display:none;width:100%;order:6}
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;align-items:stretch;gap:2px;padding:8px 0}
+    nav.main a{padding:10px 12px}
+    .menu-toggle{display:flex}
+    .search input{width:140px}
+    .search input:focus{width:160px}
+    .authors,.cmt-grid,.faq,.topic-grid,.rank-grid{grid-template-columns:minmax(0,1fr)}
+    .float-card{position:static;margin-top:14px}
+    .hero-lead,.hero-intro{font-size:14.4px}
+    section{padding:40px 0}
+    .brand small{letter-spacing:1.4px}
+    .stats{gap:8px}
+    .author{grid-template-columns:52px minmax(0,1fr)}
+    .avatar{width:52px;height:52px;border-radius:14px;font-size:17px}
+    .partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:520px){
+    .foot-grid{grid-template-columns:minmax(0,1fr)}
+    .tools{gap:6px}
+    .hero-actions .btn{flex:1;justify-content:center}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- ================= S1 公告条 + 页头 ================= -->
+<div class="sticky-shell">
+  <div class="wrap">
+    <div class="notice">
+      <span class="badge">官网公告</span>
+      <div class="tick"><span id="noticeText">《双人分工实验》第 12 期上线：少萝执笔剧本、小远负责关卡搭建，本期挑战「无语音通关」</span></div>
+      <span class="date">2026-11-26</span>
+      <a class="more" href="#updates">全部更新 →</a>
+    </div>
+    <header class="site">
+      <a class="brand" href="#top" aria-label="小远和少萝做游戏官方网站首页">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#111a2b"/>
+          <rect x="9" y="14" width="22" height="6" rx="3" fill="#57e0c4"/>
+          <rect x="9" y="24" width="22" height="6" rx="3" fill="#8f8bff"/>
+          <circle cx="35" cy="33" r="7" fill="#ff7a59"/>
+        </svg>
+        <span>
+          <b>小远和少萝做游戏</b>
+          <small>OFFICIAL VIDEO HUB</small>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false"><span></span></button>
+      <nav class="main" id="mainNav" aria-label="主导航">
+        <ul>
+          <li><a href="#top">首页</a></li>
+          <li><a href="#videos">视频</a></li>
+          <li><a href="#topics">专题</a></li>
+          <li><a href="#creators">创作者</a></li>
+          <li><a href="#analysis">深度解析</a></li>
+          <li><a href="#ranking">榜单</a></li>
+          <li><a href="#comments">口碑</a></li>
+          <li><a href="#faq">帮助</a></li>
+        </ul>
+      </nav>
+      <div class="tools">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <input id="searchInput" type="search" placeholder="搜索视频、专题、创作者" aria-label="站内搜索">
+          <div class="search-tip" id="searchTip"></div>
+        </div>
+        <button class="btn small" id="submitBtn">投稿</button>
+      </div>
+    </header>
+  </div>
+</div>
+<span id="top"></span>
+
+<main>
+  <!-- ================= S2 首屏 ================= -->
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker"><i></i>双人联机 · 原创实况 · 游戏内容品牌官网</div>
+        <h1 id="heroTitle">小远和少萝做游戏<em>· 把每一次开黑剪成值得回看的故事</em></h1>
+        <p class="hero-lead">这里是「小远和少萝做游戏」官方网站。两个人、一块屏幕、无数个没通关的夜晚，我们把联机实况、创意玩法与独立游戏体验做成持续更新的高清原创视频，也把社区里每一位玩家的点子做成下一期节目。</p>
+        <p class="hero-intro">作为深耕双人合作游戏领域的<strong>企业级内容品牌</strong>，平台围绕「小远和少萝做游戏」建立完整内容生态：官方发布精品视频、专题企划、创作者访谈与攻略工具，坚持<strong>原创正版、用户至上</strong>的运营原则，让游戏视频不只被刷过，还能被收藏、被讨论、被反复回看。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#videos">进入视频区</a>
+          <a class="btn ghost" href="#topics">查看本季企划</a>
+          <button class="btn ghost" data-open="share">分享官网</button>
+        </div>
+        <div class="stats" aria-label="品牌核心数据">
+          <div class="stat"><b data-count="1860">0</b><span>累计原创视频（条）</span></div>
+          <div class="stat"><b data-count="3920000">0</b><span>全平台播放（次）</span></div>
+          <div class="stat"><b data-count="74">0</b><span>合作独立游戏团队</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="frame">
+          <svg viewBox="0 0 640 420" role="img" aria-label="小远与少萝双人分屏联机实况主视觉，两人各自持手柄对着屏幕协作">
+            <defs>
+              <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#12203a"/><stop offset="1" stop-color="#0a1120"/>
+              </linearGradient>
+              <linearGradient id="hg2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#57e0c4"/><stop offset="1" stop-color="#8f8bff"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="420" fill="url(#hg1)"/>
+            <g opacity=".28" stroke="#57e0c4" stroke-width="1">
+              <path d="M0 92h640M0 186h640M0 280h640M0 374h640"/>
+              <path d="M96 0v420M224 0v420M352 0v420M480 0v420"/>
+            </g>
+            <rect x="44" y="46" width="252" height="176" rx="14" fill="#16233d" stroke="#2a3c5e"/>
+            <rect x="60" y="62" width="220" height="120" rx="8" fill="#0b1526"/>
+            <path d="M60 160l44-46 34 30 40-52 62 68z" fill="#1f3557"/>
+            <circle cx="248" cy="86" r="14" fill="#ff7a59" opacity=".9"/>
+            <rect x="60" y="192" width="140" height="9" rx="4.5" fill="#244063"/>
+            <rect x="60" y="206" width="96" height="9" rx="4.5" fill="#1c3252"/>
+            <rect x="344" y="46" width="252" height="176" rx="14" fill="#16233d" stroke="#2a3c5e"/>
+            <rect x="360" y="62" width="220" height="120" rx="8" fill="#0b1526"/>
+            <rect x="382" y="140" width="26" height="42" rx="4" fill="#57e0c4"/>
+            <rect x="418" y="112" width="26" height="70" rx="4" fill="#8f8bff"/>
+            <rect x="454" y="156" width="26" height="26" rx="4" fill="#57e0c4"/>
+            <rect x="490" y="96" width="26" height="86" rx="4" fill="#ff7a59"/>
+            <rect x="360" y="192" width="150" height="9" rx="4.5" fill="#244063"/>
+            <rect x="360" y="206" width="104" height="9" rx="4.5" fill="#1c3252"/>
+            <path d="M256 300c0-22 26-38 64-38s64 16 64 38v18H256z" fill="url(#hg2)" opacity=".9"/>
+            <circle cx="262" cy="286" r="20" fill="#57e0c4"/>
+            <circle cx="378" cy="286" r="20" fill="#8f8bff"/>
+            <rect x="222" y="336" width="196" height="16" rx="8" fill="#1d2f4d"/>
+            <rect x="240" y="316" width="160" height="24" rx="12" fill="#243a5c" stroke="#3a5580"/>
+            <circle cx="270" cy="328" r="7" fill="#57e0c4"/>
+            <circle cx="372" cy="328" r="7" fill="#ff7a59"/>
+            <g fill="#7f92b5" opacity=".85">
+              <rect x="44" y="248" width="132" height="8" rx="4"/>
+              <rect x="44" y="264" width="96" height="8" rx="4"/>
+              <rect x="464" y="248" width="132" height="8" rx="4"/>
+              <rect x="464" y="264" width="84" height="8" rx="4"/>
+            </g>
+            <text x="44" y="392" fill="#57e0c4" font-size="15" font-family="sans-serif" font-weight="700">SIDE A / 小远 · 关卡与操作</text>
+            <text x="404" y="392" fill="#8f8bff" font-size="15" font-family="sans-serif" font-weight="700">SIDE B / 少萝 · 剧本与节奏</text>
+          </svg>
+        </div>
+        <div class="float-card">
+          <span class="dot"></span>
+          <span><b>本季企划进行中</b><small>双人分工实验 · 已更新 12 / 16 期</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= S3 焦点内容 + 视频列表 ================= -->
+  <section id="videos" aria-labelledby="videosTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FOCUS / 焦点</span>
+        <h2 id="videosTitle">小远和少萝做游戏 · 本周焦点视频</h2>
+        <div class="line"></div>
+        <div class="sort">
+          <button class="chip on" data-filter="all">全部</button>
+          <button class="chip" data-filter="联机">双人联机</button>
+          <button class="chip" data-filter="独立游戏">独立游戏</button>
+          <button class="chip" data-filter="幕后">创作幕后</button>
+        </div>
+      </div>
+
+      <div class="focus-grid">
+        <article class="focus-main" data-cat="联机 独立游戏">
+          <div class="cover">
+            <svg viewBox="0 0 800 450" role="img" aria-label="《无语音通关挑战》封面：两人用便签与手势在双屏前配合破解机关">
+              <defs>
+                <linearGradient id="fc1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#182a46"/><stop offset="1" stop-color="#0a1220"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="450" fill="url(#fc1)"/>
+              <g stroke="#2b4066" stroke-width="1" opacity=".7">
+                <path d="M0 225h800M400 0v450"/>
+              </g>
+              <rect x="52" y="58" width="320" height="200" rx="12" fill="#0e1a2c" stroke="#31507c"/>
+              <path d="M74 228l60-72 48 44 52-66 70 94z" fill="#1c3355"/>
+              <circle cx="330" cy="98" r="18" fill="#ff7a59"/>
+              <rect x="424" y="58" width="320" height="200" rx="12" fill="#0e1a2c" stroke="#31507c"/>
+              <g fill="none" stroke="#57e0c4" stroke-width="6">
+                <circle cx="520" cy="140" r="26"/><path d="M546 140h56v58h-82"/>
+              </g>
+              <g stroke="#8f8bff" stroke-width="4" opacity=".85">
+                <path d="M600 214l40-40 40 40"/>
+              </g>
+              <g fill="#f5f0dc">
+                <rect x="96" y="288" width="112" height="70" rx="6" transform="rotate(-6 96 288)"/>
+                <rect x="220" y="300" width="112" height="70" rx="6" transform="rotate(4 220 300)"/>
+                <rect x="452" y="292" width="112" height="70" rx="6" transform="rotate(-3 452 292)"/>
+              </g>
+              <g fill="#5b6f92" font-family="sans-serif" font-size="13">
+                <text x="110" y="318" transform="rotate(-6 110 318)">左 = 关灯</text>
+                <text x="110" y="338" transform="rotate(-6 110 338)">右 = 敲两下</text>
+                <text x="236" y="330" transform="rotate(4 236 330)">不许说话</text>
+                <text x="468" y="322" transform="rotate(-3 468 322)">只用手势</text>
+              </g>
+              <g fill="#57e0c4" font-family="sans-serif" font-weight="700" font-size="17">
+                <text x="52" y="410">EP.12 · 无语音通关挑战</text>
+              </g>
+              <g fill="#8fa3c6" font-family="sans-serif" font-size="14">
+                <text x="560" y="410">时长 26:18 / 高清</text>
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="tagline">本周主推 · 原创高清</span>
+            <h3>无语音通关挑战：只用便签和眼神，能过第 8 关吗？</h3>
+            <div class="meta">
+              <span class="who"><i>萝</i>少萝（剧本 / 节奏）</span>
+              <span class="who"><i>远</i>小远（关卡 / 操作）</span>
+              <span>播放 128.4 万</span>
+              <span>弹幕 2.1 万</span>
+            </div>
+            <p class="desc">这是「双人分工实验」的第 12 期。少萝提前写好三张提示便签，小远必须在不说一句话的前提下完成限时机关。整期保留了两人的沉默、失误与最后 40 秒的手势对暗号，也保留了失败后坐在原地笑的那段。</p>
+            <div class="actions">
+              <button class="icon-btn" data-like>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 11v9H3v-9zm4 0l4-8a3 3 0 013 3v3h4l-2 11H11z"/></svg>
+                <span class="likenum">1.8万</span>
+              </button>
+              <button class="icon-btn" data-save>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.6-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.4-7 9-7 9z"/></svg>
+                收藏
+              </button>
+              <button class="icon-btn" data-comment>评论</button>
+              <button class="icon-btn" data-open="share">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="vlist">
+          <article class="vitem" data-cat="独立游戏">
+            <div class="thumb">
+              <svg viewBox="0 0 152 104" role="img" aria-label="独立游戏试玩缩略图：像素风小镇与昼夜交替色块">
+                <rect width="152" height="104" fill="#101c30"/>
+                <rect y="62" width="152" height="42" fill="#16283f"/>
+                <g fill="#57e0c4"><rect x="14" y="38" width="20" height="26"/><rect x="42" y="48" width="16" height="16"/></g>
+                <g fill="#8f8bff"><rect x="70" y="30" width="26" height="34"/><rect x="104" y="50" width="18" height="14"/></g>
+                <circle cx="124" cy="24" r="12" fill="#ff7a59"/>
+              </svg>
+            </div>
+            <div>
+              <h4>独立游戏试玩：一款只有两个人的合作解谜，我们卡了 47 分钟</h4>
+              <p>开发者把提示藏进背景音乐的音符顺序，这段我们完整保留了卡关到通关的全过程。</p>
+              <div class="row"><span class="tagtx">试玩</span><span>小远</span><span>播放 46.2万</span></div>
+            </div>
+          </article>
+          <article class="vitem" data-cat="联机">
+            <div class="thumb">
+              <svg viewBox="0 0 152 104" role="img" aria-label="双人竞速联机缩略图：两条赛道路径交错与计时器">
+                <rect width="152" height="104" fill="#0d1a2c"/>
+                <path d="M8 84c24-40 40 12 62-24S120 40 146 20" fill="none" stroke="#57e0c4" stroke-width="7" opacity=".85"/>
+                <path d="M8 66c26-18 38-34 62-10s44 4 76-26" fill="none" stroke="#ff7a59" stroke-width="5" opacity=".8"/>
+                <rect x="98" y="66" width="44" height="18" rx="5" fill="#1d2f4d"/>
+                <text x="106" y="80" fill="#8fa3c6" font-size="11" font-family="sans-serif">26"41</text>
+              </svg>
+            </div>
+            <div>
+              <h4>双人竞速翻车现场：说好轮流领先，最后一圈全乱套了</h4>
+              <p>本期加入了观众投票决定的「反向操控」规则，赛果和评论区预测完全相反。</p>
+              <div class="row"><span class="tagtx">联机</span><span>少萝</span><span>播放 73.5万</span></div>
+            </div>
+          </article>
+          <article class="vitem" data-cat="幕后">
+            <div class="thumb">
+              <svg viewBox="0 0 152 104" role="img" aria-label="剪辑幕后缩略图：时间轴轨道与波形声轨">
+                <rect width="152" height="104" fill="#131f34"/>
+                <g fill="#1f3557"><rect x="12" y="26" width="128" height="10" rx="4"/><rect x="12" y="46" width="128" height="10" rx="4"/><rect x="12" y="66" width="128" height="10" rx="4"/></g>
+                <g fill="#57e0c4"><rect x="12" y="26" width="52" height="10" rx="4"/></g>
+                <g fill="#8f8bff"><rect x="40" y="46" width="66" height="10" rx="4"/></g>
+                <g fill="#ff7a59"><rect x="70" y="66" width="46" height="10" rx="4"/></g>
+              </svg>
+            </div>
+            <div>
+              <h4>一集 26 分钟的实况，我们怎么从 4 小时素材里剪出来</h4>
+              <p>从粗剪打点到音效留白，小远分享了这一期真正花时间的三个环节。</p>
+              <div class="row"><span class="tagtx">幕后</span><span>小远</span><span>播放 21.8万</span></div>
+            </div>
+          </article>
+          <article class="vitem" data-cat="联机 独立游戏">
+            <div class="thumb">
+              <svg viewBox="0 0 152 104" role="img" aria-label="观众投稿关卡缩略图：网格地图与图钉标记">
+                <rect width="152" height="104" fill="#10202e"/>
+                <g stroke="#24405f" stroke-width="1">
+                  <path d="M0 26h152M0 52h152M0 78h152M38 0v104M76 0v104M114 0v104"/>
+                </g>
+                <circle cx="76" cy="52" r="10" fill="#57e0c4"/>
+                <circle cx="114" cy="26" r="6" fill="#ff7a59"/>
+                <circle cx="38" cy="78" r="6" fill="#8f8bff"/>
+              </svg>
+            </div>
+            <div>
+              <h4>观众投稿关卡大盘点：这 5 张设计图把我们难得说不出话</h4>
+              <p>本期从 300 多份投稿里挑出 5 张，逐一聊了它们的巧思和一点小遗憾。</p>
+              <div class="row"><span class="tagtx">社区</span><span>少萝</span><span>播放 58.9万</span></div>
+            </div>
+          </article>
+          <article class="vitem" data-cat="幕后 独立游戏">
+            <div class="thumb">
+              <svg viewBox="0 0 152 104" role="img" aria-label="开发者连线缩略图：两个对话气泡与声波">
+                <rect width="152" height="104" fill="#121d31"/>
+                <rect x="14" y="22" width="66" height="40" rx="10" fill="#1d3352"/>
+                <rect x="70" y="46" width="66" height="40" rx="10" fill="#26405f"/>
+                <g stroke="#57e0c4" stroke-width="3" fill="none">
+                  <path d="M26 40h8M40 34v12M52 30v20M64 38v4"/>
+                </g>
+                <g stroke="#ff7a59" stroke-width="3" fill="none">
+                  <path d="M82 60h8M96 54v12M108 50v20M120 58v4"/>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <h4>和独立开发者连线：两个人做出来的合作游戏，是怎么设计分工的</h4>
+              <p>聊了关于双人协作机制、难度曲线，以及为什么他们坚持不做单人模式。</p>
+              <div class="row"><span class="tagtx">访谈</span><span>小远和少萝</span><span>播放 34.6万</span></div>
+            </div>
+          </article>
+          <article class="vitem" data-cat="联机">
+            <div class="thumb">
+              <svg viewBox="0 0 152 104" role="img" aria-label="默契问答缩略图：两个头像与连线中点的心形">
+                <rect width="152" height="104" fill="#141f33"/>
+                <circle cx="42" cy="52" r="18" fill="#57e0c4"/>
+                <circle cx="110" cy="52" r="18" fill="#8f8bff"/>
+                <path d="M76 44c6-8 16 0 0 12-16-12-6-20 0-12z" fill="#ff7a59"/>
+                <path d="M58 60h36" stroke="#415a80" stroke-width="3" stroke-dasharray="5 5"/>
+              </svg>
+            </div>
+            <div>
+              <h4>默契问答第 3 弹：关于彼此的 18 个游戏习惯，答错要接受惩罚</h4>
+              <p>结果比预想更接近，只有「谁更容易在解谜关卡先放弃」这一题彻底翻车。</p>
+              <div class="row"><span class="tagtx">轻综艺</span><span>小远和少萝</span><span>播放 92.1万</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= S4 专题企划 ================= -->
+  <section id="topics" aria-labelledby="topicsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">SERIES / 企划</span>
+        <h2 id="topicsTitle">专题企划 · 小远和少萝做游戏的长期栏目</h2>
+        <div class="line"></div>
+        <span class="sub">三个持续更新的栏目，构成官网的核心内容生态，每期都由官方团队独立策划、拍摄与剪辑。</span>
+      </div>
+      <div class="topic-grid">
+        <article class="topic panel">
+          <span class="state">更新中 · 12 / 16 期</span>
+          <h3>双人分工实验</h3>
+          <p class="lead">把一局游戏拆成「剧本」和「操作」两条线，由少萝负责节奏与提示，小远负责执行与临场判断。每期追加一条新限制，观察两个人的默契会被推到哪一步。</p>
+          <ul>
+            <li>EP.12 无语音通关挑战</li>
+            <li>EP.11 交换手柄的一局</li>
+            <li>EP.10 只允许各说三句话</li>
+          </ul>
+        </article>
+        <article class="topic panel">
+          <span class="state">更新中 · 8 / 20 期</span>
+          <h3>两人也能玩的小游戏</h3>
+          <p class="lead">专门解决「只有两个人，玩什么」这个具体问题。每期实测一款合作或对抗向独立游戏，给出上手时长、难度曲线和适合同伴类型的建议，不写空泛推荐。</p>
+          <ul>
+            <li>EP.08 只用方向键的合作解谜</li>
+            <li>EP.07 一款会互相拆台的建造游戏</li>
+            <li>EP.06 四十分钟能通关的小品</li>
+          </ul>
+        </article>
+        <article class="topic panel">
+          <span class="state">更新中 · 5 / 12 期</span>
+          <h3>观众投稿关卡计划</h3>
+          <p class="lead">由社区投稿关卡设计图，官方团队逐张试玩、点评并录制实况。优秀设计会进入季度投票，得票最高的作者将获得与开发者直接对话的机会。</p>
+          <ul>
+            <li>第 5 期 五个把我们难住的机关</li>
+            <li>第 4 期 只用一扇门的谜题</li>
+            <li>第 3 期 反向操作的限时关卡</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= S5 创作者矩阵 ================= -->
+  <section id="creators" aria-labelledby="creatorsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">CREATORS / 创作者</span>
+        <h2 id="creatorsTitle">创作者矩阵 · 社区里值得被看见的人</h2>
+        <div class="line"></div>
+        <span class="sub">除了官方双人组，小远和少萝做游戏平台长期签约并陪伴多位创作者，以下为部分在站内持续更新的作者。</span>
+      </div>
+      <div class="authors">
+        <article class="author panel">
+          <div class="avatar" style="background:linear-gradient(135deg,#57e0c4,#3fc7ac)">远</div>
+          <div>
+            <h3>小远 <span class="role">官方主创</span></h3>
+            <div class="fields">擅长领域：关卡设计 · 操作向实况 · 剪辑节奏</div>
+            <p class="bio">「小远和少萝做游戏」官方主创之一，负责关卡拆解与实况操作。习惯先研究机制再上手，喜欢在视频里保留失误片段，认为翻车比通关更能说明一款游戏的设计水平。</p>
+            <div class="nums"><span>作品 <b>920</b></span><span>粉丝 <b>168万</b></span><button data-author="小远">作者信息</button></div>
+          </div>
+        </article>
+        <article class="author panel">
+          <div class="avatar" style="background:linear-gradient(135deg,#8f8bff,#6f6af0)">萝</div>
+          <div>
+            <h3>少萝 <span class="role">官方主创</span></h3>
+            <div class="fields">擅长领域：剧本策划 · 情绪节奏 · 双人综艺</div>
+            <p class="bio">官方主创之一，擅长把一局普通游戏写成有起承转合的故事。她负责每期的提示便签与限制规则，也在评论区长期收集观众点子，是官网专题企划的主要策划人。</p>
+            <div class="nums"><span>作品 <b>886</b></span><span>粉丝 <b>174万</b></span><button data-author="少萝">作者信息</button></div>
+          </div>
+        </article>
+        <article class="author panel">
+          <div class="avatar" style="background:linear-gradient(135deg,#ff7a59,#f05a38)">阿</div>
+          <div>
+            <h3>阿灯同学 <span class="role">签约创作者</span></h3>
+            <div class="fields">擅长领域：独立游戏测评 · 开发者访谈</div>
+            <p class="bio">专注小体量独立游戏的深度测评，每期都会完整通关后再下结论。擅长联系开发者做连线访谈，把设计意图和玩家体验放在一起讲清楚，被社区称为最耐心的解说。</p>
+            <div class="nums"><span>作品 <b>214</b></span><span>粉丝 <b>31.6万</b></span><button data-author="阿灯同学">作者信息</button></div>
+          </div>
+        </article>
+        <article class="author panel">
+          <div class="avatar" style="background:linear-gradient(135deg,#5cb8ff,#3f8fe0)">玖</div>
+          <div>
+            <h3>玖玖不是九 <span class="role">签约创作者</span></h3>
+            <div class="fields">擅长领域：关卡投稿 · 地图设计 · 社区活动</div>
+            <p class="bio">从观众投稿一路成为站内创作者，擅长设计两人协作才能通过的机关关卡。她的设计图常常只有寥寥几笔，但逻辑极其严整，多张作品被官方收录进季度企划。</p>
+            <div class="nums"><span>作品 <b>158</b></span><span>粉丝 <b>22.4万</b></span><button data-author="玖玖不是九">作者信息</button></div>
+          </div>
+        </article>
+        <article class="author panel">
+          <div class="avatar" style="background:linear-gradient(135deg,#ffd166,#f0a93a)">橙</div>
+          <div>
+            <h3>橙子汽水 <span class="role">社区作者</span></h3>
+            <div class="fields">擅长领域：新人向攻略 · 双人入门</div>
+            <p class="bio">专注写给第一次一起玩游戏的两个人，从怎么分工、怎么沟通到怎么不吵架，内容具体到每一步。她的攻略视频节奏慢、字幕清楚，是站内新人收藏率最高的作者之一。</p>
+            <div class="nums"><span>作品 <b>96</b></span><span>粉丝 <b>14.8万</b></span><button data-author="橙子汽水">作者信息</button></div>
+          </div>
+        </article>
+        <article class="author panel">
+          <div class="avatar" style="background:linear-gradient(135deg,#9fe870,#6cc045)">鹿</div>
+          <div>
+            <h3>鹿鸣剪片到三点 <span class="role">幕后作者</span></h3>
+            <div class="fields">擅长领域：剪辑教学 · 内容幕后</div>
+            <p class="bio">官方合作剪辑作者，负责把四小时素材整理成能看的二十六分钟。她分享的剪辑思路具体到手势与呼吸的取舍，许多站内创作者照着她的流程做出了自己的第一期实况。</p>
+            <div class="nums"><span>作品 <b>132</b></span><span>粉丝 <b>18.2万</b></span><button data-author="鹿鸣剪片到三点">作者信息</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= S6 深度解析（关键词解析 800 字以上） ================= -->
+  <section id="analysis" aria-labelledby="analysisTitle">
+    <div class="wrap analysis">
+      <div>
+        <div class="sec-head" style="margin-bottom:16px">
+          <span class="sec-tag">INSIGHT / 深度</span>
+          <h2 id="analysisTitle">关于「小远和少萝做游戏」：一个双人游戏内容品牌是怎么长出来的</h2>
+        </div>
+        <h3>从两个人的记录，到一套稳定的内容方法</h3>
+        <p>「小远和少萝做游戏」最初只是两个人下班后录下来的一段联机画面。那时没有脚本、没有企划，镜头对着屏幕，谁忘了开麦就重录一次。真正让这个频道变成<strong>品牌</strong>的，不是设备升级，而是他们慢慢发现：双人游戏最值得被记录的部分，往往不是通关本身，而是两个人之间那种必须靠沟通才能完成的分工。于是他们把这一点固定成了方法——每期先定一个限制，再让限制逼出真实的反应。</p>
+        <p>今天，小远和少萝做游戏是一个持续运营的视频内容平台，官网承载官方发布的高清原创视频、专题企划、创作者名录与社区互动。平台对每一条内容都保留完整的制作脚注：谁策划、谁操作、在哪个环节卡了多久。这种近乎固执的记录方式，让观众相信这里的内容不是流水线上的快消品，而是一份可以长期追踪<strong>真实</strong>的影像档案。</p>
+
+        <h3>关键词里的三重含义：小远、少萝、做游戏</h3>
+        <p>把「小远和少萝做游戏」拆开看，它其实包含三层信息。第一层是两个人：小远偏操作与机制分析，少萝偏剧本与情绪节奏，他们性格与判断方式不同，正是这种差异构成了内容的张力。第二层是关系：双人内容的看点不在单人的技术上限，而在配合过程中的协商、妥协与突然的默契，这也是社区讨论最集中的地方。第三层是「做」：不是单纯地玩，而是生产——做企划、做限制、做剪辑、做社区活动，把一个娱乐行为做成有<strong>匠心</strong>的内容工程。</p>
+        <p>对观众而言，这三层含义对应三种观看需求：想看操作细节的人会注意小远在第几分钟做出判断；想被逗笑的人会等少萝抛出那句提示；想学习怎么和朋友相处的人，则在结束后翻评论区找共鸣。官网在栏目设计上尽量回应这三类需求，视频区按联机、独立游戏、幕后分类，专题区按长期企划组织，评测与榜单则给出更冷静的判断依据。</p>
+
+        <h3>双人内容的行业价值：垂类虽小，标准不低</h3>
+        <p>在游戏视频这个大赛道里，双人合作实况属于典型的垂直领域，受众规模不算最大，但对内容品质的要求并不低。原因是这类内容很难靠剪辑技巧糊弄过去——观众看得出配合是否真实，也听得出哪句台词是补录的。小远和少萝做游戏的做法是把限制公开、把失误保留、把时间线交代清楚，让观众自己判断这一期好不好看。这种透明，是平台能够在同类内容中被持续关注的基础。</p>
+        <p>从行业观察的角度看，双人游戏内容的价值还在于它与独立游戏生态的紧密连接。大量小体量合作游戏没有预算做大规模宣发，一款作品能否被玩家知道，往往取决于有没有人愿意认真玩给它看。官网长期与七十余个独立团队保持合作，把试玩、访谈与开发者连线做成固定栏目，既为创作者提供素材，也为开发者提供了直接触达真实玩家的窗口。这是一种双向的、可长期运行的<strong>内容生态</strong>，而不是一次性的推广。</p>
+
+        <h3>平台如何持续运营：规则、社区与自我约束</h3>
+        <p>持续运营最难的部分不是产出，而是标准不滑坡。官网对内容设有几条明确的自我约束：所有实况必须完整通关或完整失败后再发布结论；测评不接与结论相冲突的商业合作；观众投稿的关卡若被采用，会标注作者署名并保留原始设计图；涉及未成年观众的内容不做诱导消费引导。这些规则看似琐碎，但它们共同决定了一个游戏视频品牌是否<strong>值得信赖</strong>。</p>
+        <p>社区方面，平台把大量决策权交给观众：季度企划的主题由投票产生，投稿关卡的优劣由试玩反馈决定，榜单的热度数据公开可查。少萝在评论区长期置顶一条征集帖，收集「你最想看到我们挑战什么」，其中不少点子已经变成了正式节目。这种把观众从旁观者变成共同作者的做法，让「小远和少萝做游戏」不只是一个视频账号，而是一个有<strong>陪伴</strong>感的内容社区。</p>
+        <p>回头看，这个品牌并没有做过什么惊人的事：两个人，认真玩，认真剪，认真回应。但正是这些具体、可验证的动作，让关键词从一句标题变成了一份长期有效的承诺。对想在官网了解他们的人来说，最直接的入口永远是视频本身——点开一集，你就能判断这是不是你想持续关注的那种内容。</p>
+      </div>
+      <aside class="aside-card panel" aria-label="品牌档案速览">
+        <h3>品牌档案</h3>
+        <div class="kv"><span>品牌名称</span><b>小远和少萝做游戏</b></div>
+        <div class="kv"><span>内容方向</span><b>双人联机 · 独立游戏</b></div>
+        <div class="kv"><span>官方发布</span><b>每周三、周六</b></div>
+        <div class="kv"><span>单集时长</span><b>18–30 分钟</b></div>
+        <div class="kv"><span>画质标准</span><b>1080P 起 · 支持高清</b></div>
+        <div class="kv"><span>合作团队</span><b>74 家</b></div>
+        <div class="kv"><span>社区投稿</span><b>长期开放</b></div>
+        <p class="note">官网所有视频均为原创正版内容，转载或二次创作请通过页脚联系方式提交申请，我们会在三个工作日内回复。</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= S7 数据榜单 ================= -->
+  <section id="ranking" aria-labelledby="rankingTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">CHARTS / 榜单</span>
+        <h2 id="rankingTitle">数据榜单 · 社区正在看的小远和少萝做游戏内容</h2>
+        <div class="line"></div>
+        <span class="sub">榜单每日更新，数据来自站内播放、收藏与评论的综合计算，仅作参考。</span>
+      </div>
+      <div class="rank-grid">
+        <div class="rank panel">
+          <h3><span class="num">热度</span>本周热度榜</h3>
+          <ol>
+            <li><span class="idx">01</span><span class="t">无语音通关挑战 EP.12</span><span class="val">128.4万</span></li>
+            <li><span class="idx">02</span><span class="t">默契问答第 3 弹</span><span class="val">92.1万</span></li>
+            <li><span class="idx">03</span><span class="t">双人竞速翻车现场</span><span class="val">73.5万</span></li>
+            <li><span class="idx">04</span><span class="t">观众投稿关卡大盘点</span><span class="val">58.9万</span></li>
+            <li><span class="idx">05</span><span class="t">一款只有两个人的合作解谜</span><span class="val">46.2万</span></li>
+          </ol>
+        </div>
+        <div class="rank panel">
+          <h3><span class="num">新人</span>本周新人榜</h3>
+          <ol>
+            <li><span class="idx">01</span><span class="t">橙子汽水 · 双人入门三步走</span><span class="val">关注 8.2千</span></li>
+            <li><span class="idx">02</span><span class="t">鹿鸣剪片到三点 · 素材整理法</span><span class="val">关注 7.4千</span></li>
+            <li><span class="idx">03</span><span class="t">玖玖不是九 · 一扇门的谜题</span><span class="val">关注 6.9千</span></li>
+            <li><span class="idx">04</span><span class="t">阿灯同学 · 小体量游戏深评</span><span class="val">关注 6.1千</span></li>
+            <li><span class="idx">05</span><span class="t">柚子不加冰 · 首次实况记录</span><span class="val">关注 5.7千</span></li>
+          </ol>
+        </div>
+        <div class="rank panel">
+          <h3><span class="num">口碑</span>站内口碑榜</h3>
+          <ol>
+            <li><span class="idx">01</span><span class="t">双人分工实验 · 整季</span><span class="val">4.9 / 5</span></li>
+            <li><span class="idx">02</span><span class="t">两人也能玩的小游戏</span><span class="val">4.8 / 5</span></li>
+            <li><span class="idx">03</span><span class="t">开发者连线访谈</span><span class="val">4.8 / 5</span></li>
+            <li><span class="idx">04</span><span class="t">新人向双人入门攻略</span><span class="val">4.7 / 5</span></li>
+            <li><span class="idx">05</span><span class="t">观众投稿关卡计划</span><span class="val">4.7 / 5</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= S6 用户评价 ================= -->
+  <section id="comments" aria-labelledby="commentsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">VOICES / 口碑</span>
+        <h2 id="commentsTitle">用户评价 · 他们怎么看小远和少萝做游戏</h2>
+        <div class="line"></div>
+        <button class="chip" id="openCommentBtn">我也说两句</button>
+      </div>
+      <div class="cmt-grid">
+        <article class="cmt panel">
+          <div class="top"><div class="av" style="background:linear-gradient(135deg,#57e0c4,#3fc7ac)">林</div><div class="who"><b>林间有风</b><small>关注 2 年</small></div><span class="stars">★★★★★</span></div>
+          <p>最喜欢他们保留失败片段。无语音那期最后 40 秒，两个人比划半天还是没对上，坐在原地笑的那段我反复看了三遍，比通关更真实。</p>
+          <div class="foot"><span>2026-11-26</span><span>有用 312</span><button data-like><span class="likenum">312</span></button></div>
+        </article>
+        <article class="cmt panel">
+          <div class="top"><div class="av" style="background:linear-gradient(135deg,#8f8bff,#6f6af0)">许</div><div class="who"><b>许愿池的硬币</b><small>关注 8 个月</small></div><span class="stars">★★★★★</span></div>
+          <p>作为官网老用户，最认可的是他们的测评态度：真的是完整通关才给结论，不是玩二十分钟就写推荐。这种规矩现在很少见了。</p>
+          <div class="foot"><span>2026-11-22</span><span>有用 208</span><button data-like><span class="likenum">208</span></button></div>
+        </article>
+        <article class="cmt panel">
+          <div class="top"><div class="av" style="background:linear-gradient(135deg,#ff7a59,#f05a38)">阿</div><div class="who"><b>阿姨我不想努力了</b><small>关注 1 年</small></div><span class="stars">★★★★☆</span></div>
+          <p>内容很稳，就是个别期数时长偏长，建议官网能出个 10 分钟精简版，通勤路上看刚刚好。</p>
+          <div class="foot"><span>2026-11-20</span><span>有用 96</span><button data-like><span class="likenum">96</span></button></div>
+        </article>
+        <article class="cmt panel">
+          <div class="top"><div class="av" style="background:linear-gradient(135deg,#5cb8ff,#3f8fe0)">小</div><div class="who"><b>小满不熬夜</b><small>投稿作者</small></div><span class="stars">★★★★★</span></div>
+          <p>我的关卡被第 5 期选中了，官方不仅署名，还寄了张手写的设计反馈卡。说实话那一刻有点感动，投稿真的会被认真对待。</p>
+          <div class="foot"><span>2026-11-18</span><span>有用 187</span><button data-like><span class="likenum">187</span></button></div>
+        </article>
+        <article class="cmt panel">
+          <div class="top"><div class="av" style="background:linear-gradient(135deg,#ffd166,#f0a93a)">两</div><div class="who"><b>两块五毛钱</b><small>关注 3 年</small></div><span class="stars">★★★★★</span></div>
+          <p>从最早那个画质糊糊的联机视频看到现在，像看着两个朋友慢慢把喜欢的事做成了正经品牌。官网做得也干净，找视频很方便。</p>
+          <div class="foot"><span>2026-11-15</span><span>有用 254</span><button data-like><span class="likenum">254</span></button></div>
+        </article>
+        <article class="cmt panel">
+          <div class="top"><div class="av" style="background:linear-gradient(135deg,#9fe870,#6cc045)">鹿</div><div class="who"><b>鹿鸣剪片到三点</b><small>幕后作者</small></div><span class="stars">★★★★★</span></div>
+          <p>跟他们合作剪了几期，最深的印象是每次都会把取舍理由写清楚，不会临时改需求。这种沟通方式对创作者特别友好。</p>
+          <div class="foot"><span>2026-11-12</span><span>有用 143</span><button data-like><span class="likenum">143</span></button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= S7 企业动态 + 合作 ================= -->
+  <section id="updates" aria-labelledby="updatesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">UPDATES / 动态</span>
+        <h2 id="updatesTitle">企业动态 · 小远和少萝做游戏的官方发布</h2>
+        <div class="line"></div>
+      </div>
+      <div class="two-col">
+        <div class="news panel">
+          <ol>
+            <li>
+              <time>2026-11-26</time>
+              <div><h3>《双人分工实验》第 12 期正式上线</h3><p>本期为无语音通关挑战，全片 26 分 18 秒，即日起在官网与站内同步更新。</p></div>
+            </li>
+            <li>
+              <time>2026-11-19</time>
+              <div><h3>观众投稿关卡计划开启第 6 期征集</h3><p>本期主题为「只用一扇门的谜题」，投稿截止 12 月 10 日，入选作者将获得官方点评视频。</p></div>
+            </li>
+            <li>
+              <time>2026-11-10</time>
+              <div><h3>与四家独立游戏团队签署长期内容合作</h3><p>合作包含试玩首发、开发者连线与幕后纪录，双方将共同维护真实、可查的内容标准。</p></div>
+            </li>
+            <li>
+              <time>2026-10-28</time>
+              <div><h3>官网上线创作者名录页</h3><p>首批收录六位持续更新的作者，后续每月更新，并开放自主申请入口。</p></div>
+            </li>
+          </ol>
+        </div>
+        <div class="partners panel">
+          <h3 style="font-size:15px;margin-bottom:6px">合作品牌与伙伴</h3>
+          <p style="font-size:12.6px;color:#8f9dbb">我们与坚持做双人、合作类体验的小团队长期同行。</p>
+          <div class="partner-grid">
+            <div class="partner"><i style="background:#57e0c4">拾</i><span>拾光工作室<small>合作解谜游戏</small></span></div>
+            <div class="partner"><i style="background:#8f8bff">双</i><span>双人组<small>双人竞速研发</small></span></div>
+            <div class="partner"><i style="background:#ff7a59">灯</i><span>灯下游戏<small>叙事向小品</small></span></div>
+            <div class="partner"><i style="background:#5cb8ff">小</i><span>小镇制造<small>像素建造游戏</small></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= S7 FAQ + 投稿 ================= -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">HELP / 帮助</span>
+        <h2 id="faqTitle">常见问题 · 关于官网、投稿与内容授权</h2>
+        <div class="line"></div>
+      </div>
+      <div class="faq">
+        <details class="panel">
+          <summary>官网的视频多久更新一次？</summary>
+          <p>官方主栏目固定每周三、周六更新，专题企划在完成一期后即时上线。遇到联动或独立游戏首发，会提前一天在公告条通知具体时间。</p>
+        </details>
+        <details class="panel">
+          <summary>怎么参与观众投稿关卡计划？</summary>
+          <p>在页脚「联系我们」处提交关卡设计图与说明，审核通过后会进入当季试玩池。被采用的投稿会署名，并附上官方点评视频。请确保设计为你本人原创。</p>
+        </details>
+        <details class="panel">
+          <summary>视频可以转载或二次创作吗？</summary>
+          <p>非商业转载需注明来源与作者，并保留原片完整信息；商业使用与二次剪辑请先提交授权申请，我们一般会在三个工作日内回复。</p>
+        </details>
+        <details class="panel">
+          <summary>测评是否接受商业合作？</summary>
+          <p>我们接受与结论不冲突的合作，并在视频开头标注合作信息。若合作方要求修改结论，我们会放弃该合作，长期如此。</p>
+        </details>
+        <details class="panel">
+          <summary>创作者如何申请入驻名录？</summary>
+          <p>在站内持续更新不少于十期、内容方向与双人游戏相关即可申请。我们会查看近三期内容，重点看是否真实游玩、是否有清晰的信息交代。</p>
+        </details>
+        <details class="panel">
+          <summary>为什么有些失败片段没有剪辑掉？</summary>
+          <p>因为失败是双人合作里最真实的部分。我们希望通过保留失误，让观众看到沟通是怎么发生的，而不是只看一个完美通关的结果。</p>
+        </details>
+        <details class="panel">
+          <summary>可以在官网下载素材吗？</summary>
+          <p>部分企划会放出官方海报与截图供社区非商业使用，具体以页面标注为准。视频文件不提供下载，请通过官方渠道观看高清版本。</p>
+        </details>
+      </div>
+
+      <div class="panel pad" style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+        <div style="min-width:0;flex:1">
+          <h3 style="font-size:15px">把你的点子交给我们</h3>
+          <p style="font-size:13px;color:var(--ink-dim);margin-top:6px">无论是关卡设计、节目主题还是剪辑建议，都可以通过投稿入口提交。每一条我们都会看，入选会在公告条与视频片尾致谢。</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="submitBtn2">打开投稿表单</button>
+          <button class="btn ghost" data-open="feedback">反馈问题</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= S8 页脚 ================= -->
+<footer class="site" id="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h3 style="font-size:15px;color:#fff">小远和少萝做游戏</h3>
+        <p>双人联机 · 独立游戏内容品牌官方网站。坚持原创正版、高清发布、持续运营，为创作者与企业搭建值得信赖的游戏内容生态。</p>
+        <p style="margin-top:8px;color:#7f8daa">官方发布：每周三 / 周六 20:00</p>
+      </div>
+      <div>
+        <h3>内容导航</h3>
+        <ul>
+          <li><a href="#videos">最新视频</a></li>
+          <li><a href="#topics">专题企划</a></li>
+          <li><a href="#creators">创作者名录</a></li>
+          <li><a href="#analysis">深度解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>社区与帮助</h3>
+        <ul>
+          <li><a href="#ranking">数据榜单</a></li>
+          <li><a href="#comments">用户口碑</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#updates">企业动态</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>商务合作：biz@xiaoyuan-shaoluo.example</li>
+          <li>内容投稿：submit@xiaoyuan-shaoluo.example</li>
+          <li>工作日 10:00 – 19:00 回复</li>
+          <li><button class="chip" data-open="submit" style="margin-top:6px">在线投稿入口</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 小远和少萝做游戏 官方网站 · 版权所有</span>
+      <span class="sep"></span>
+      <span>持续运营中</span>
+      <span class="sep"></span>
+      <span>备案号：示例备案 000000000 号</span>
+      <span class="sep"></span>
+      <span>本页内容为品牌展示示例，视频与人物均为原创设定</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 浮层操作 -->
+<div class="float-actions">
+  <button class="fab" id="toTop" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  <button class="fab" data-open="share" aria-label="分享本页">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4.4M8.6 13.3l6.8 4.4"/></svg>
+  </button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 通用弹窗 -->
+<div class="modal-mask" id="modalMask">
+  <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">标题</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 移动端导航 ---------- */
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ mainNav.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); }
+  });
+
+  /* ---------- 搜索反馈 ---------- */
+  var searchInput = document.getElementById('searchInput');
+  var searchTip = document.getElementById('searchTip');
+  var searchIndex = [
+    '无语音通关挑战 EP.12 双人分工实验',
+    '独立游戏试玩 只有两个人的合作解谜',
+    '双人竞速翻车现场 反向操控规则',
+    '一集 26 分钟实况的剪辑流程',
+    '观众投稿关卡大盘点 五个机关',
+    '开发者连线 双人合作机制设计',
+    '默契问答第 3 弹 18 个游戏习惯',
+    '两人也能玩的小游戏 专题企划',
+    '创作者名录 小远 少萝 阿灯同学',
+    '双人入门攻略 怎么不吵架'
+  ];
+  function renderSearch(q){
+    var kw = q.trim();
+    if(!kw){ searchTip.classList.remove('show'); searchTip.innerHTML=''; return; }
+    var hits = searchIndex.filter(function(t){ return t.indexOf(kw) !== -1; });
+    var html = '';
+    if(hits.length){
+      html = '<div style="padding:2px 4px 6px">找到 <b>' + hits.length + '</b> 条与「' + kw + '」相关的内容</div><ul style="display:flex;flex-direction:column;gap:2px">';
+      hits.slice(0,5).forEach(function(t){
+        html += '<li style="padding:6px 8px;border-radius:7px;background:rgba(255,255,255,.04);color:#dbe6f8;font-size:12.5px">' + t + '</li>';
+      });
+      html += '</ul>';
+    }else{
+      html = '<div style="padding:4px">暂无与「' + kw + '」直接匹配的内容，可试试「联机」「独立游戏」「幕后」或 <b>投稿</b> 告诉我们。</div>';
+    }
+    searchTip.innerHTML = html;
+    searchTip.classList.add('show');
+  }
+  searchInput.addEventListener('input', function(){ renderSearch(this.value); });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      var kw = this.value.trim();
+      if(kw){ toast('已按「' + kw + '」筛选站内内容'); searchTip.classList.remove('show'); }
+    }
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.search')) searchTip.classList.remove('show');
+  });
+
+  /* ---------- 标签筛选 ---------- */
+  var chips = document.querySelectorAll('.sort .chip');
+  var focusMain = document.querySelector('.focus-main');
+  var vitems = document.querySelectorAll('.vitem');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('on'); });
+      chip.classList.add('on');
+      var f = chip.getAttribute('data-filter');
+      if(focusMain){
+        focusMain.style.display = (f === 'all' || (focusMain.getAttribute('data-cat')||'').indexOf(f) !== -1) ? '' : 'none';
+      }
+      vitems.forEach(function(item){
+        var cat = item.getAttribute('data-cat') || '';
+        item.style.display = (f === 'all' || cat.indexOf(f) !== -1) ? '' : 'none';
+      });
+      toast(f === 'all' ? '已显示全部视频' : '已筛选：' + chip.textContent.trim());
+    });
+  });
+
+  /* ---------- 点赞 / 收藏 ---------- */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('[data-like]');
+    if(likeBtn){
+      var numEl = likeBtn.querySelector('.likenum');
+      if(!numEl) return;
+      var raw = numEl.textContent.replace(/[^\d.]/g,'');
+      var unit = numEl.textContent.indexOf('万') !== -1 ? '万' : '';
+      var val = parseFloat(raw) || 0;
+      if(likeBtn.classList.contains('liked')){
+        likeBtn.classList.remove('liked');
+        val = Math.max(0, +(val - 0.1).toFixed(1));
+      }else{
+        likeBtn.classList.add('liked');
+        val = +(val + 0.1).toFixed(1);
+      }
+      numEl.textContent = val + unit;
+      toast(likeBtn.classList.contains('liked') ? '已点赞' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('[data-save]');
+    if(saveBtn){
+      var on = saveBtn.classList.toggle('saved');
+      toast(on ? '已加入收藏夹' : '已取消收藏');
+      return;
+    }
+    var cmtBtn = e.target.closest('[data-comment]');
+    if(cmtBtn){
+      openModal('comment');
+      return;
+    }
+  });
+
+  /* ---------- 弹窗系统 ---------- */
+  var mask = document.getElementById('modalMask');
+  var box = document.getElementById('modalBox');
+  var mTitle = document.getElementById('modalTitle');
+  var mBody = document.getElementById('modalBody');
+
+  function closeModal(){ mask.classList.remove('show'); mBody.innerHTML = ''; }
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  function openModal(type, extra){
+    var h = '';
+    if(type === 'share'){
+      mTitle.textContent = '分享「小远和少萝做游戏」官网';
+      h = '<p>把这一页发给那个总说「只有两个人不知道玩什么」的朋友。</p>' +
+          '<div class="share-row">' +
+          '<button data-share="微信">微信</button>' +
+          '<button data-share="微博">微博</button>' +
+          '<button data-share="QQ">QQ</button>' +
+          '<button data-share="复制链接">复制链接</button>' +
+          '<button data-share="朋友圈">朋友圈</button>' +
+          '<button data-share="收藏页面">收藏页面</button>' +
+          '</div>' +
+          '<div class="actions"><button class="btn ghost" data-close>关闭</button></div>';
+    }else if(type === 'submit'){
+      mTitle.textContent = '投稿入口';
+      h = '<p>填写后我们会在三个工作日内查看，入选的投稿会署名并进入季度投票。</p>' +
+          '<div class="field"><label for="fName">你的昵称</label><input id="fName" type="text" placeholder="例如：玖玖不是九"></div>' +
+          '<div class="field"><label for="fType">投稿类型</label><select id="fType"><option>关卡设计</option><option>节目主题</option><option>剪辑建议</option><option>创作者申请</option></select></div>' +
+          '<div class="field"><label for="fDesc">内容说明</label><textarea id="fDesc" rows="4" placeholder="描述你的关卡机制、节目点子或想提交的内容"></textarea></div>' +
+          '<div class="actions"><button class="btn ghost" data-close>取消</button><button class="btn" data-submit-confirm>提交投稿</button></div>';
+    }else if(type === 'feedback'){
+      mTitle.textContent = '反馈问题';
+      h = '<p>遇到播放异常、信息错误或内容建议，都可以在这里告诉我们。</p>' +
+          '<div class="field"><label for="fbType">反馈类型</label><select id="fbType"><option>播放问题</option><option>内容纠错</option><option>建议与想法</option><option>举报侵权</option></select></div>' +
+          '<div class="field"><label for="fbDesc">详细描述</label><textarea id="fbDesc" rows="4" placeholder="请尽量写明具体页面与情况"></textarea></div>' +
+          '<div class="actions"><button class="btn ghost" data-close>取消</button><button class="btn" data-feedback-confirm>提交反馈</button></div>';
+    }else if(type === 'comment'){
+      mTitle.textContent = '发表评论';
+      h = '<p>你的评论会显示在官网口碑区，语气随意一点就好。</p>' +
+          '<div class="field"><label for="cmText">评论内容</label><textarea id="cmText" rows="4" placeholder="说说你看完这一期最想聊的地方"></textarea></div>' +
+          '<div class="actions"><button class="btn ghost" data-close>取消</button><button class="btn" data-comment-confirm>发布评论</button></div>';
+    }else if(type === 'author'){
+      var name = extra || '';
+      var map = {
+        '小远': '<p>官方主创，负责关卡拆解与实况操作。近一年主导「双人分工实验」的机制设计与剪辑节奏，作品累计 920 条。</p><p style="margin-top:8px;color:#8f9dbb">擅长：操作向实况 · 关卡设计 · 剪辑</p>',
+        '少萝': '<p>官方主创，负责剧本策划与情绪节奏。长期在评论区收集观众点子，是专题企划与观众投稿关卡计划的主要策划人。</p><p style="margin-top:8px;color:#8f9dbb">擅长：剧本策划 · 双人综艺 · 社区运营</p>',
+        '阿灯同学': '<p>签约创作者，专注小体量独立游戏深度测评，坚持完整通关后再下结论，并长期做开发者连线访谈。</p><p style="margin-top:8px;color:#8f9dbb">擅长：独立游戏测评 · 开发者访谈</p>',
+        '玖玖不是九': '<p>签约创作者，从观众投稿成长为站内作者，擅长设计两人协作才能通过的机关关卡，多张设计图被官方收录。</p><p style="margin-top:8px;color:#8f9dbb">擅长：关卡设计 · 地图逻辑 · 社区活动</p>',
+        '橙子汽水': '<p>社区作者，专注写给第一次一起玩游戏的两个人，内容从分工到沟通，节奏慢、字幕清楚，新人收藏率很高。</p><p style="margin-top:8px;color:#8f9dbb">擅长：新人向攻略 · 双人入门</p>',
+        '鹿鸣剪片到三点': '<p>官方合作剪辑作者，负责把四小时素材整理成二十六分钟，分享的剪辑思路被许多站内创作者参考。</p><p style="margin-top:8px;color:#8f9dbb">擅长：剪辑教学 · 内容幕后</p>'
+      };
+      mTitle.textContent = name + ' · 作者信息';
+      h = (map[name] || '<p>该作者信息正在整理中。</p>') +
+          '<div class="actions"><button class="btn ghost" data-close>关闭</button></div>';
+    }
+    mBody.innerHTML = h;
+    mask.classList.add('show');
+  }
+
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-open]');
+    if(opener){ openModal(opener.getAttribute('data-open')); return; }
+    if(e.target.closest('[data-close]')){ closeModal(); return; }
+
+    var shareBtn = e.target.closest('[data-share]');
+    if(shareBtn){
+      var way = shareBtn.getAttribute('data-share');
+      if(way === '复制链接'){
+        var link = location.href.split('#')[0];
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(link).then(function(){ toast('链接已复制，去分享给朋友吧'); }, function(){ toast('复制失败，请手动复制地址栏链接'); });
+        }else{
+          toast('链接已准备好，请手动复制地址栏链接');
+        }
+      }else if(way === '收藏页面'){
+        toast('已加入浏览器收藏提示');
+      }else{
+        toast('已生成「' + way + '」分享提示');
+      }
+      return;
+    }
+
+    if(e.target.closest('[data-submit-confirm]')){
+      var n = document.getElementById('fName');
+      var d = document.getElementById('fDesc');
+      if(n && !n.value.trim()){ toast('请先填写昵称'); n.focus(); return; }
+      if(d && !d.value.trim()){ toast('请简单描述一下你的投稿内容'); d.focus(); return; }
+      toast('投稿已提交，我们会尽快查看');
+      closeModal();
+      return;
+    }
+    if(e.target.closest('[data-feedback-confirm]')){
+      var fd = document.getElementById('fbDesc');
+      if(fd && !fd.value.trim()){ toast('请填写详细描述'); fd.focus(); return; }
+      toast('反馈已收到，感谢你的帮助');
+      closeModal();
+      return;
+    }
+    if(e.target.closest('[data-comment-confirm]')){
+      var ct = document.getElementById('cmText');
+      if(ct && !ct.value.trim()){ toast('评论内容不能为空'); ct.focus(); return; }
+      toast('评论已发布，感谢参与讨论');
+      closeModal();
+      return;
+    }
+
+    var authorBtn = e.target.closest('[data-author]');
+    if(authorBtn){ openModal('author', authorBtn.getAttribute('data-author')); }
+  });
+
+  var submitBtn = document.getElementById('submitBtn');
+  var submitBtn2 = document.getElementById('submitBtn2');
+  var openCommentBtn = document.getElementById('openCommentBtn');
+  if(submitBtn) submitBtn.addEventListener('click', function(){ openModal('submit'); });
+  if(submitBtn2) submitBtn2.addEventListener('click', function(){ openModal('submit'); });
+  if(openCommentBtn) openCommentBtn.addEventListener('click', function(){ openModal('comment'); });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- 数字滚动 ---------- */
+  var counted = false;
+  function runCount(){
+    if(counted) return;
+    var stats = document.querySelectorAll('[data-count]');
+    if(!stats.length) return;
+    var trigger = window.innerHeight + window.scrollY > 200;
+    if(!trigger) return;
+    counted = true;
+    stats.forEach(function(el){
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      var start = performance.now();
+      var dur = 1100;
+      function step(now){
+        var p = Math.min(1, (now - start) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        var cur = Math.round(target * eased);
+        if(target >= 10000){
+          el.textContent = (cur / 10000).toFixed(cur >= target ? 0 : 1) + '万';
+        }else{
+          el.textContent = cur.toLocaleString('zh-CN');
+        }
+        if(p < 1) requestAnimationFrame(step);
+        else{
+          el.textContent = target >= 10000 ? (target / 10000).toFixed(0) + '万' : target.toLocaleString('zh-CN');
+        }
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  window.addEventListener('scroll', runCount, {passive:true});
+  window.addEventListener('load', runCount);
+
+  /* ---------- 公告条轮播 ---------- */
+  var notices = [
+    {t:'《双人分工实验》第 12 期上线：少萝执笔剧本、小远负责关卡搭建，本期挑战「无语音通关」', d:'2026-11-26'},
+    {t:'观众投稿关卡计划第 6 期开启征集，主题「只用一扇门的谜题」，12 月 10 日截止', d:'2026-11-19'},
+    {t:'官网创作者名录新增「橙子汽水」「鹿鸣剪片到三点」，开放自主申请入口', d:'2026-11-10'}
+  ];
+  var nIdx = 0;
+  var noticeText = document.getElementById('noticeText');
+  var noticeDate = document.querySelector('.notice .date');
+  setInterval(function(){
+    nIdx = (nIdx + 1) % notices.length;
+    if(noticeText){
+      noticeText.style.opacity = '0';
+      setTimeout(function(){
+        noticeText.textContent = notices[nIdx].t;
+        if(noticeDate) noticeDate.textContent = notices[nIdx].d;
+        noticeText.style.opacity = '1';
+      }, 220);
+    }
+  }, 6500);
+  if(noticeText){
+    noticeText.style.transition = 'opacity .22s';
+  }
+})();
+</script>
+</body>
+  </html>
